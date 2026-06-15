@@ -12,6 +12,7 @@ app = FastAPI(
     title="SSL Certificate Info Extractor API",
     version="1.0.0",
     description="Production-ready API to extract and decode X.509 certificate metadata locally."
+    
 )
 
 # -----------------------------------------------------------------------------
