@@ -86,3 +86,11 @@ def test_extract_from_url_invalid_domain():
     response = client.post("/api/v1/extract-from-url", data={"target_url": "https://invalid-domain-name-xyz123.example"})
     assert response.status_code == 404
     assert "Host resolution failed" in response.json()["detail"]
+
+def test_root_route():
+    # Call the root route to ensure it serves the index HTML page
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "text/html" in response.headers["content-type"]
+    assert "SSL/TLS Certificate Information Extractor" in response.text
+
